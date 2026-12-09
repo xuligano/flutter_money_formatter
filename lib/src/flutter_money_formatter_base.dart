@@ -118,7 +118,7 @@ class MoneyFormatter {
     String compacted = _utilities.baseCompact.format(amount);
     String numerics = RegExp(r'(\d+\.\d+)|(\d+)')
         .allMatches(compacted)
-        .map((_) => _.group(0))
+        .map((match) => match.group(0))
         .toString()
         .replaceAll('(', '')
         .replaceAll(')', '');
